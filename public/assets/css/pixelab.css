@@ -1,0 +1,93 @@
+:root {
+    --px-charcoal: #17191B;
+    --px-lime: #D5FF45;
+    --px-offwhite: #F4F2EB;
+    --px-grey: #858585;
+    --px-border: 2px solid #17191B;
+}
+
+body.px-body {
+    background-color: var(--px-offwhite);
+    color: var(--px-charcoal);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.px-navbar {
+    background-color: var(--px-charcoal);
+    border-bottom: 3px solid var(--px-lime);
+}
+
+.px-brand-badge {
+    background-color: var(--px-lime);
+    color: var(--px-charcoal);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 0.25rem 0.6rem;
+    border: var(--px-border);
+    box-shadow: 3px 3px 0px #000000;
+}
+
+.px-hero {
+    background-color: var(--px-charcoal);
+    color: var(--px-offwhite);
+    border-bottom: 3px solid var(--px-charcoal);
+}
+
+.px-lime-pill {
+    background-color: var(--px-lime);
+    color: var(--px-charcoal);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    padding: 0.3rem 0.65rem;
+    border: 1.5px solid var(--px-charcoal);
+    display: inline-block;
+}
+
+.px-card {
+    background-color: #FFFFFF;
+    border: var(--px-border);
+    box-shadow: 5px 5px 0px var(--px-charcoal);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.px-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px var(--px-charcoal);
+}
+
+.px-btn-lime {
+    background-color: var(--px-lime);
+    color: var(--px-charcoal);
+    border: var(--px-border);
+    box-shadow: 4px 4px 0px var(--px-charcoal);
+    font-weight: 700;
+}
+
+.px-btn-lime:hover {
+    background-color: #c8f52e;
+    color: var(--px-charcoal);
+}
+
+.px-btn-dark {
+    background-color: var(--px-charcoal);
+    color: var(--px-offwhite);
+    border: 2px solid var(--px-charcoal);
+    box-shadow: 4px 4px 0px var(--px-lime);
+    font-weight: 700;
+}
+
+.px-btn-dark:hover {
+    background-color: #24272a;
+    color: var(--px-lime);
+}
+
+.px-muted {
+    color: var(--px-grey);
+}
+
+.px-footer {
+    background-color: var(--px-charcoal);
+    color: var(--px-offwhite);
+    border-top: 3px solid var(--px-lime);
+}
