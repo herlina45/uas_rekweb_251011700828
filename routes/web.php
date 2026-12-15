@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PelatihanController as AdminPelatihanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PelatihanController;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PelatihanController::class, 'index'])->name('home');
@@ -31,3 +32,14 @@ Route::prefix('admin')
             ->name('pelatihans.export.pdf');
         Route::resource('pelatihans', AdminPelatihanController::class);
     });
+
+Route::get('/storage/{path}', function (string $path) {
+    $cleanPath = ltrim($path, '/');
+    $disk = Storage::disk('public');
+
+    if (! $disk->exists($cleanPath)) {
+        abort(404);
+    }
+
+    return response()->file($disk->path($cleanPath));
+})->where('path', '.*');
