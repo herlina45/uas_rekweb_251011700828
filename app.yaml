@@ -1,3 +1,2 @@
 volumes:
-  - name: pixelab_uploads
-    mount: /app/storage/app/public
+  - mount: /app/storage/app/public
