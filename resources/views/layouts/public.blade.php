@@ -24,8 +24,15 @@
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active fw-bold text-warning' : '' }}" href="{{ route('home') }}">Home</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('katalog.*') ? 'active fw-bold text-warning' : '' }}" href="{{ route('katalog.index') }}">Katalog</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('about') ? 'active fw-bold text-warning' : '' }}" href="{{ route('about') }}">About</a></li>
+                    @php
+                    $isAdminLoggedIn = auth()->check() && auth()->user()->role === 'admin';
+                    @endphp
                     <li class="nav-item ms-lg-2">
-                        <a class="btn px-btn-lime btn-sm px-3" href="{{ route('login') }}">Admin Login</a>
+                        <a
+                            class="btn px-btn-lime btn-sm px-3"
+                            href="{{ $isAdminLoggedIn ? route('admin.dashboard') : route('login') }}">
+                            {{ $isAdminLoggedIn ? 'Admin Dashboard' : 'Admin Login' }}
+                        </a>
                     </li>
                 </ul>
             </div>
@@ -40,6 +47,7 @@
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
             <div>
                 <span class="fw-bold" style="color: #D5FF45;">PIXELAB</span> — "Make Your Ideas Take Shape."
+                <span class="d-block small text-light mt-1">Herlina Triansah • NIM 251011700828</span>
             </div>
             <div class="small px-muted">
                 Fictional Guest Mentors for academic demonstration only.

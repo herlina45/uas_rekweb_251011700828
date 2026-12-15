@@ -64,11 +64,11 @@
     </main>
 
     <footer class="px-footer py-3 mt-auto">
-        <div class="container-fluid px-lg-4 d-flex justify-content-between small">
+        <div class="container-fluid px-lg-4 d-flex flex-column flex-sm-row justify-content-between gap-1 small">
             <span>PIXELAB — "Make Your Ideas Take Shape."</span>
-            <span class="px-muted">NIM 251011700828</span>
+            <span class="px-muted">Herlina Triansah — NIM 251011700828</span>
         </div>
-    </footer>
+    </footer>   
 
     <script src="{{ asset('assets/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/jquery/jquery.min.js') }}"></script>
