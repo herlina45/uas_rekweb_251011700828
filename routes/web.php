@@ -35,11 +35,10 @@ Route::prefix('admin')
 
 Route::get('/storage/{path}', function (string $path) {
     $cleanPath = ltrim($path, '/');
-    $disk = Storage::disk('public');
 
-    if (! $disk->exists($cleanPath)) {
+    if (! Storage::disk('public')->exists($cleanPath)) {
         abort(404);
     }
 
-    return response()->file($disk->path($cleanPath));
+    return Storage::disk('public')->response($cleanPath);
 })->where('path', '.*');
