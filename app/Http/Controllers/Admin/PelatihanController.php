@@ -8,7 +8,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -46,7 +46,10 @@ class PelatihanController extends Controller
         $validated = $this->validatePelatihan($request);
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $this->storeUploadedImage($request);
+            $validated['gambar'] = $this->storeUploadedImage(
+                $request->file('gambar'),
+                $validated['tema']
+            );
         }
 
         Pelatihan::create($validated);
@@ -73,8 +76,13 @@ class PelatihanController extends Controller
         $validated = $this->validatePelatihan($request);
 
         if ($request->hasFile('gambar')) {
+            $newImage = $this->storeUploadedImage(
+                $request->file('gambar'),
+                $validated['tema']
+            );
+
             $this->deleteUploadedImageIfExists($pelatihan->gambar);
-            $validated['gambar'] = $this->storeUploadedImage($request);
+            $validated['gambar'] = $newImage;
         } else {
             unset($validated['gambar']);
         }
@@ -138,22 +146,35 @@ class PelatihanController extends Controller
         ]);
     }
 
-    private function storeUploadedImage(Request $request): string
+    private function storeUploadedImage($file, string $tema): string
     {
-        $file = $request->file('gambar');
-        $extension = $file->getClientOriginalExtension() ?: 'jpg';
-        $filename = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))
-            . '-' . time() . '-' . Str::random(5) . '.' . $extension;
+        $directory = public_path('images/pelatihans');
 
-        $file->storeAs('uploads', $filename, 'public');
+        if (!File::isDirectory($directory)) {
+            File::makeDirectory($directory, 0755, true);
+        }
 
-        return 'uploads/' . $filename;
+        $extension = strtolower($file->getClientOriginalExtension());
+        $slug = Str::slug($tema) ?: 'pelatihan';
+
+        $filename = $slug . '-' . time() . '-' . Str::random(5) . '.' . $extension;
+
+        $file->move($directory, $filename);
+
+        return $filename;
     }
 
     private function deleteUploadedImageIfExists(?string $gambar): void
     {
-        if (! empty($gambar) && str_starts_with(ltrim($gambar, '/'), 'uploads/')) {
-            Storage::disk('public')->delete(ltrim($gambar, '/'));
+        if (empty($gambar)) {
+            return;
+        }
+
+        $filename = basename($gambar);
+        $path = public_path('images/pelatihans/' . $filename);
+
+        if (File::exists($path) && File::isFile($path)) {
+            File::delete($path);
         }
     }
 }
