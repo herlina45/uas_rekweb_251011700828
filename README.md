@@ -1,58 +1,37 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PIXELAB — Creative Digital Skills Academy
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> **"Make Your Ideas Take Shape."**
 
-## About Laravel
+PIXELAB adalah aplikasi web manajemen dan katalog **Data Pelatihan Online** yang berfokus pada pengembangan keterampilan visual dan industri kreatif digital. Proyek ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) mata kuliah **Rekayasa Web**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Nama Mahasiswa:** Herlina Triansah
+- **NIM:** 251011700828
+- **Program Studi:** S1 Sistem Informasi — Universitas Pamulang
+- **Nama Proyek Laravel:** `crud_uas_251011700828`
+- **Database:** `db_uas_251011700828`
+- **Repository GitHub:** `https://github.com/herlina45/uas_rekweb_251011700828`
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Utama
 
-## Learning Laravel
+### Halaman Publik
+- **Homepage (`/`):** Hero section editorial brutalist, kategori pelatihan kreatif digital, dan daftar pelatihan pilihan.
+- **Katalog Pelatihan (`/katalog`):** Pencarian berdasarkan tema, mentor, atau platform serta filter berdasarkan kategori.
+- **Detail Pelatihan (`/pelatihan/{id}`):** Informasi lengkap pelatihan meliputi gambar, tema, mentor (*Fictional Guest Mentor*), platform, waktu, kategori, deskripsi, durasi, biaya, dan level.
+- **About PIXELAB (`/about`):** Profil akademi keterampilan kreatif digital serta disclaimer mengenai penggunaan karakter fiktif (*Fictional Guest Mentor*) untuk demonstrasi akademik.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Halaman Admin (Terlindungi Autentikasi & Middleware)
+- **Login & Logout Admin (`/login`, `/logout`):** Autentikasi berbasis session menggunakan `username` dan `password` yang di-hash.
+- **Dashboard Admin (`/admin/dashboard`):** Ringkasan statistik jumlah pelatihan, kategori aktif, mentor terdaftar, sesi gratis, serta daftar pelatihan terbaru.
+- **CRUD Data Pelatihan (`/admin/pelatihans`):** Tambah, lihat detail, edit, dan hapus data pelatihan lengkap dengan validasi input, konfirmasi penghapusan, serta pengelolaan upload gambar.
+- **DataTables:** Pencarian, pengurutan kolom (sorting), dan paginasi interaktif pada daftar pelatihan admin.
+- **Export PDF (`/admin/pelatihans/export/pdf`):** Unduh laporan data pelatihan online dalam format PDF.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Teknologi yang Digunakan
+- **Backend:** PHP 8.3+, Laravel 12+
+- **Frontend:** Blade Template Engine, HTML5, CSS3, Bootstrap 5 (lokal), JavaScript & jQuery, DataTables
+- **Database:** MySQL (XAMPP / phpMyAdmin)
+- **Export PDF:** `barryvdh/laravel-dompdf`
